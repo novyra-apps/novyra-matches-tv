@@ -1,0 +1,39 @@
+{
+  "demo": true,
+  "note_ar": "بيانات تجريبية لأغراض العرض فقط - الفرق والمواعيد والتفاصيل ليست مباريات حقيقية",
+  "matches": [
+    {"id": "demo_live", "home": "نجوم الشرق", "homeShort": "شر", "away": "صقور الغرب", "awayShort": "غرب",
+     "competition": "الدوري التجريبي - الجولة 12", "stadium": "ملعب النور", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": -35,
+     "streams": [
+       {"label": "رابط ١ - بث مباشر تجريبي (قناة اختبار Mux العامة)", "url": "https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8", "test": true},
+       {"label": "رابط ٢ - تجريبي Big Buck Bunny (مؤسسة Blender، CC BY 3.0) عبر Mux", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "test": true},
+       {"label": "رابط ٣ - تجريبي Tears of Steel (مؤسسة Blender، CC BY 3.0) عبر Unified Streaming", "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8", "test": true}
+     ]},
+    {"id": "demo_t1", "home": "أسود الشمال", "homeShort": "شم", "away": "نسور الجنوب", "awayShort": "جن",
+     "competition": "الدوري التجريبي - الجولة 12", "stadium": "ملعب المدينة", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": 150},
+    {"id": "demo_t2", "home": "أمواج الساحل", "homeShort": "سح", "away": "جبال الشام", "awayShort": "شم",
+     "competition": "كأس التجربة - ربع النهائي", "stadium": "الملعب الأولمبي", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": 300},
+    {"id": "demo_tom1", "home": "فرسان الوسط", "homeShort": "وس", "away": "عمالقة الشرق", "awayShort": "شر",
+     "competition": "الدوري التجريبي - الجولة 13", "stadium": "ملعب الفرسان", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": 1560},
+    {"id": "demo_tom2", "home": "سهام الغرب", "homeShort": "غرب", "away": "درع الجنوب", "awayShort": "جن",
+     "competition": "كأس التجربة - ربع النهائي", "stadium": "ملعب الوحدة", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": 1740},
+    {"id": "demo_done1", "home": "برق الشمال", "homeShort": "شم", "away": "رعد الجنوب", "awayShort": "جن",
+     "competition": "الدوري التجريبي - الجولة 11", "stadium": "ملعب البرق", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": -1500,
+     "streams": [
+       {"label": "إعادة ١ - Big Buck Bunny (مؤسسة Blender، CC BY 3.0) عبر Mux", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "test": true},
+       {"label": "إعادة ٢ - Tears of Steel (مؤسسة Blender، CC BY 3.0) عبر Unified Streaming", "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8", "test": true}
+     ]},
+    {"id": "demo_done2", "home": "موج البحر", "homeShort": "بح", "away": "رياح الصحراء", "awayShort": "صح",
+     "competition": "الدوري التجريبي - الجولة 11", "stadium": "ملعب الموج", "commentator": "معلق تجريبي",
+     "broadcaster": "Novyra Test", "offsetMinutes": -2900,
+     "streams": [
+       {"label": "ملخص تجريبي - Tears of Steel (مؤسسة Blender، CC BY 3.0) عبر Unified Streaming", "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8", "test": true}
+     ]}
+  ]
+}
