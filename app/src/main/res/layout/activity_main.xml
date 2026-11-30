@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/navy">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="20dp" android:paddingTop="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/text_primary"
+            android:textSize="20sp" android:textStyle="bold" android:fontFamily="@font/cairo_bold" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/home_subtitle" android:textColor="@color/text_muted"
+            android:textSize="12sp" android:fontFamily="@font/cairo_bold"
+            android:layout_marginStart="10dp" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/btnDemo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/demo_mode_enter" android:textColor="#FBBF24" android:textSize="12sp"
+            android:fontFamily="@font/cairo_bold" android:background="#33FBBF24"
+            android:paddingHorizontal="12dp" android:paddingVertical="6dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvBanner" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/demo_banner" android:textColor="#FBBF24" android:textSize="11sp"
+        android:fontFamily="@font/cairo_bold" android:background="#33FBBF24"
+        android:paddingHorizontal="18dp" android:paddingVertical="6dp" android:visibility="gone" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:layout_marginTop="10dp" android:layout_marginBottom="4dp">
+        <LinearLayout android:id="@+id/chipRow" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal"
+            android:paddingHorizontal="14dp" />
+    </HorizontalScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMatches"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingBottom="16dp" />
+        <TextView android:id="@+id/tvEmpty" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center"
+            android:text="@string/empty_matches" android:textColor="@color/text_muted"
+            android:textSize="15sp" android:fontFamily="@font/cairo_bold" android:visibility="gone"
+            android:padding="24dp" android:textAlignment="center" />
+    </FrameLayout>
+    <LinearLayout android:id="@+id/attributionBox" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@color/navy_surface" android:paddingHorizontal="18dp"
+        android:paddingTop="6dp" android:paddingBottom="10dp" android:visibility="gone">
+        <TextView android:id="@+id/tvAttributionEn" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/attribution_en"
+            android:textColor="@color/text_muted" android:textSize="10sp"
+            android:fontFamily="@font/cairo_bold" android:textDirection="ltr" />
+        <TextView android:id="@+id/tvAttributionAr" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            android:textColor="@color/text_muted" android:textSize="10sp"
+            android:fontFamily="@font/cairo_bold" android:textDirection="rtl" />
+    </LinearLayout>
+</LinearLayout>
