@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0D1117</color>
+    <color name="navy_surface">#10151D</color>
+    <color name="navy_card">#151B24</color>
+    <color name="sky">#5EEAD4</color>
+    <color name="text_primary">#F2F5F9</color>
+    <color name="text_muted">#8B95A5</color>
+    <color name="red_live">#FF5A5F</color>
+    <color name="hairline">#1F2733</color>
+</resources>

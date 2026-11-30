@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نوفيرا TV</string>
+    <string name="home_subtitle">مواعيد ومشاهدة المباريات</string>
+    <string name="demo_banner">بيانات تجريبية للعرض — المواعيد والتفاصيل ليست مباريات حقيقية</string>
+    <string name="tab_all">الكل</string>
+    <string name="tab_live">مباشر الآن</string>
+    <string name="tab_today">اليوم</string>
+    <string name="tab_tomorrow">غداً</string>
+    <string name="status_live">مباشر</string>
+    <string name="status_finished">انتهت</string>
+    <string name="status_unconfirmed">غير مؤكدة</string>
+    <string name="empty_matches">لا مباريات هنا</string>
+    <string name="watch">مشاهدة</string>
+    <string name="watch_unavailable">المشاهدة تُفعّل بعد الاتفاق على مصادر البث</string>
+    <string name="test_stream_notice">بث تجريبي — ملف اختبار مرخّص، ليس بث المباراة</string>
+    <string name="detail_competition">البطولة</string>
+    <string name="detail_date">التاريخ</string>
+    <string name="detail_time">التوقيت</string>
+    <string name="detail_stadium">الملعب</string>
+    <string name="detail_commentator">المعلق</string>
+    <string name="detail_broadcaster">القناة الناقلة</string>
+    <string name="error_playback">تعذر تشغيل البث</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="back">رجوع</string>
+    <string name="loading_matches">جاري تحميل بيانات المباريات…</string>
+    <string name="load_error">تعذّر تحميل بيانات المباريات من OpenLigaDB. تحقّق من الاتصال واضغط لإعادة المحاولة.</string>
+    <string name="attribution_en">Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0</string>
+    <string name="attribution_ar">البيانات من OpenLigaDB برخصة ODbL 1.0 · آخر تحديث: </string>
+    <string name="demo_mode_enter">وضع التجربة</string>
+    <string name="demo_mode_exit">إنهاء التجربة</string>
+    <string name="source_switch">المصدر</string>
+    <string name="detail_score_final">النتيجة النهائية</string>
+    <string name="detail_score_ht">نتيجة الشوط الأول</string>
+</resources>
