@@ -53,6 +53,8 @@ public class MainActivity extends AppCompatActivity {
         restorePersisted();
         buildChips();
         setupDemoToggle();
+        findViewById(R.id.btnChannels).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, ChannelsActivity.class)));
         emptyView.setOnClickListener(v -> refresh(true));
         // No silent demo data: list stays empty with explicit loading/error states.
         if (!android.os.Build.FINGERPRINT.contains("robolectric")) {

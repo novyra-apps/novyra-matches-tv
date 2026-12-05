@@ -36,6 +36,7 @@ public class OpenLigaDbMatchRepository implements MatchRepository {
     public static final String[][] LEAGUES = {
             {"ucl", "2026"},     // UEFA Champions League 2026/27
             {"uel2026", "2026"}, // UEFA Europa League 2026/27
+            {"uecl2026", "2026"},// UEFA Conference League 2026/27 (added v0.11)
             {"pl", "2026"},      // Premier League 2026/27
             {"bl1", "2026"},     // Bundesliga 2026/27
     };

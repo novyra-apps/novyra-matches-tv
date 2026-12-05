@@ -12,7 +12,12 @@
             android:text="@string/home_subtitle" android:textColor="@color/text_muted"
             android:textSize="12sp" android:fontFamily="@font/cairo_bold"
             android:layout_marginStart="10dp" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/btnChannels" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_open" android:textColor="#5EEAD4" android:textSize="12sp"
+            android:fontFamily="@font/cairo_bold" android:background="#335EEAD4"
+            android:paddingHorizontal="12dp" android:paddingVertical="6dp" />
         <TextView android:id="@+id/btnDemo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:text="@string/demo_mode_enter" android:textColor="#FBBF24" android:textSize="12sp"
             android:fontFamily="@font/cairo_bold" android:background="#33FBBF24"
             android:paddingHorizontal="12dp" android:paddingVertical="6dp" />

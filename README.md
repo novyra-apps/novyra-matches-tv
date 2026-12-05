@@ -5,6 +5,40 @@ Android app for match schedules and live viewing, built for Ahmad's brief of
 stadium, commentator, broadcaster). Stream SOURCES ARE NOT BUNDLED YET — they are
 a separate decision to be discussed; only clearly labeled test media is wired in.
 
+## Status (v0.12, 2026-12-03)
+
+- CHANNELS SCREEN (user-approved plan, WhatsApp 2026-12-03 01:36): a new «القنوات»
+  screen plays M3U playlists. Two sanctioned sources ONLY: (1) a playlist URL the
+  user pastes himself (e.g. from his own paid IPTV subscription), and (2) the ready
+  free option - iptv-org's public sports list
+  (https://iptv-org.github.io/iptv/categories/sports.m3u, publicly available
+  free-to-air streams aggregated by the iptv-org project; live-verified 2026-12-03:
+  519 channels). No pirated match streams are bundled, searched for or linked.
+  The screen: URL field + load button, the ready free list button, search filter,
+  channel list (name + group); a channel plays in the same landscape player.
+  The playlist URL and last fetched body persist (files-dir cache; silent refetch
+  only when the screen opens and the cache is older than 6 h). The free-list footer
+  credits iptv-org and states encrypted channels like beIN are not part of it.
+- YOUTUBE WATCH ACTION on every match detail: «بحث يوتيوب عن بث رسمي» opens a
+  YouTube search for "<home> vs <away>" (Intent.ACTION_VIEW to
+  youtube.com/results?search_query=...), so official federation/broadcaster
+  streams and highlights are one tap away while in-app streams still await
+  licensed sources. When no in-app stream exists, the note now explains both.
+- Schedule data is unchanged: OpenLigaDB (ODbL attribution on the home screen).
+- New tests: M3uParserTest (EXTINF parsing, scheme filtering, size cap) and
+  ChannelsFeatureTest (list render + play intent, YouTube intent target, channels
+  screenshot). All unit + Robolectric tests pass; APK signed with the same release
+  key (SHA-256 identical to v0.10, installs as an update).
+- Version: versionCode 12 / versionName 0.12. Everything from v0.11 below stands.
+
+## Status (v0.11, 2026-11-29)
+
+- UEFA CONFERENCE LEAGUE added (uecl2026, 2026/27): completes the UEFA club set
+  alongside UCL and UEL, same OpenLigaDB source and ODbL terms. Live-verified
+  2026-11-29: 108 matches, 36 upcoming. No current-season Turkish Süper Lig or
+  La Liga exists on OpenLigaDB (checked the full league catalog), so those stay
+  out. Version: versionCode 11 / versionName 0.11.
+
 ## Status (v0.10, 2026-11-29)
 
 - CLEAN PLAYER OVERLAY (user feedback on v0.9, from his phone recording): the

@@ -9,8 +9,8 @@ android {
         applicationId "com.novyra.tv"
         minSdk 24
         targetSdk 34
-        versionCode 10
-        versionName "0.10"
+        versionCode 12
+        versionName "0.12"
     }
     signingConfigs {
         release {

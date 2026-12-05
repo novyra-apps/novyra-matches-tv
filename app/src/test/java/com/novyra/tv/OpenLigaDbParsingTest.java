@@ -20,6 +20,16 @@ public class OpenLigaDbParsingTest {
         return new String(b, StandardCharsets.UTF_8);
     }
 
+    @Test public void leagueTableCoversAllUefaCompetitions() {
+        // The three UEFA club competitions plus the two domestic leagues.
+        assertEquals("2026", OpenLigaDbMatchRepository.season("ucl"));
+        assertEquals("2026", OpenLigaDbMatchRepository.season("uel2026"));
+        assertEquals("2026", OpenLigaDbMatchRepository.season("uecl2026"));
+        assertEquals("2026", OpenLigaDbMatchRepository.season("pl"));
+        assertEquals("2026", OpenLigaDbMatchRepository.season("bl1"));
+        assertEquals(5, OpenLigaDbMatchRepository.LEAGUES.length);
+    }
+
     @Test public void parsesProviderFields() throws Exception {
         List<Match> out = new ArrayList<>();
         OpenLigaDbMatchRepository.parseLeague(read("oldb/ucl2026.json"), out);

@@ -33,4 +33,19 @@
     <string name="source_switch">المصدر</string>
     <string name="detail_score_final">النتيجة النهائية</string>
     <string name="detail_score_ht">نتيجة الشوط الأول</string>
+    <string name="channels_title">القنوات</string>
+    <string name="channels_subtitle">قوائم بث M3U</string>
+    <string name="channels_open">القنوات</string>
+    <string name="playlist_url_hint">رابط قائمة M3U (مثلاً من اشتراكك)</string>
+    <string name="playlist_url_missing">أدخل رابط القائمة أولاً</string>
+    <string name="playlist_load">تحميل</string>
+    <string name="playlist_free_default">القائمة المجانية الجاهزة (قنوات رياضية مفتوحة)</string>
+    <string name="playlist_loading">جاري تحميل القائمة…</string>
+    <string name="playlist_error">تعذّر تحميل القائمة. تحقّق من الرابط والاتصال.</string>
+    <string name="playlist_empty">لا قنوات بعد — الصق رابط قائمتك أو افتح القائمة المجانية الجاهزة</string>
+    <string name="playlist_loaded_count">عدد القنوات: %1$d</string>
+    <string name="channels_search_hint">بحث في القنوات</string>
+    <string name="channels_attribution">القائمة المجانية من مشروع iptv-org (github.com/iptv-org/iptv) — قنوات متاحة للعموم مجاناً على الإنترنت. القنوات المشفّرة مثل beIN ليست جزءاً منها.</string>
+    <string name="watch_youtube">بحث يوتيوب عن بث رسمي</string>
+    <string name="watch_youtube_note">يفتح يوتيوب للبحث عن بث رسمي للمباراة — بعض الاتحادات والقنوات تبث مباريات ولقطات مجاناً</string>
 </resources>

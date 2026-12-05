@@ -94,6 +94,21 @@ public class MatchDetailActivity extends AppCompatActivity {
 
         Button watch = findViewById(R.id.btnWatch);
         TextView note = findViewById(R.id.tvWatchNote);
+        // YouTube: always available, opens a YouTube search for an official broadcast
+        // of this match (some federations and broadcasters stream matches or
+        // highlights free on their official channels). The app itself never bundles
+        // or links to pirated streams.
+        Button youtube = findViewById(R.id.btnYoutube);
+        youtube.setOnClickListener(v -> {
+            String q;
+            try {
+                q = java.net.URLEncoder.encode(m.home.name + " vs " + m.away.name, "UTF-8");
+            } catch (Exception e) {
+                q = m.home.name + "+" + m.away.name;
+            }
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://www.youtube.com/results?search_query=" + q)));
+        });
         if (!m.streams.isEmpty()) {
             MatchStream first = m.streams.get(0);
             watch.setEnabled(true);
@@ -105,7 +120,8 @@ public class MatchDetailActivity extends AppCompatActivity {
         } else {
             watch.setEnabled(false);
             watch.setAlpha(0.5f);
-            note.setText(R.string.watch_unavailable);
+            // In-app streams still need licensed sources; YouTube search stays available meanwhile.
+            note.setText(getString(R.string.watch_unavailable) + "\n" + getString(R.string.watch_youtube_note));
         }
     }
 
