@@ -202,3 +202,7 @@ signed release, place the keystore at the repo root as `novyra.jks` with a
 `keyAlias=novyra`, `storeFile=novyra.jks`), or generate a new key with
 `keytool -genkeypair -v -keystore novyra.jks -alias novyra -keyalg RSA -keysize 2048 -validity 10000`.
 Keep both files private and never commit them.
+
+## Open and build (Android Studio)
+File > Open > select this folder, let Gradle sync, press Run.
+Debug APK from the command line: `./gradlew assembleDebug` (needs JDK 17 and the Android SDK; Android Studio sets both up). Output: `app/build/outputs/apk/debug/`. Release signing: create your own keystore, never commit it.
