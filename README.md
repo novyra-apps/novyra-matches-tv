@@ -194,14 +194,31 @@ gradle testReleaseUnitTest      # unit + Robolectric tests
 
 ## Signing
 
-The release APK is signed with Ahmad's own release key. The keystore and its
-password are NOT part of this source archive: the keystore file is kept as a
-separate private file in Ahmad's Drive and the password in his vault. To build a
-signed release, place the keystore at the repo root as `novyra.jks` with a
-`keystore.properties` file (`storePassword=...`, `keyPassword=...`,
-`keyAlias=novyra`, `storeFile=novyra.jks`), or generate a new key with
-`keytool -genkeypair -v -keystore novyra.jks -alias novyra -keyalg RSA -keysize 2048 -validity 10000`.
-Keep both files private and never commit them.
+The release APK is signed with a release key that is **not** part of this
+repository. Provide the keystore and its credentials locally, never in the repo:
+
+* keystore file: place it at the repo root (default name `novyra.jks`; change it
+  with `storeFile` in `keystore.properties`), and
+* credentials: either a `keystore.properties` file at the repo root
+
+  ```
+  storePassword=...
+  keyPassword=...
+  keyAlias=...
+  storeFile=novyra.jks
+  ```
+
+  or the environment variables `NOVYRA_STORE_PASSWORD`, `NOVYRA_KEY_PASSWORD`,
+  `NOVYRA_KEY_ALIAS` (and optionally `NOVYRA_STORE_FILE`).
+
+`keystore.properties`, `local.properties`, `*.jks` and `*.keystore` are
+gitignored. There is no default password in the build: a release build without
+credentials fails with an explicit error.
+
+To create your own key:
+`keytool -genkeypair -v -keystore novyra.jks -alias novyra -keyalg RSA -keysize 2048 -validity 10000`
+
+Keep the keystore and its credentials private and never commit them.
 
 ## Open and build (Android Studio)
 File > Open > select this folder, let Gradle sync, press Run.

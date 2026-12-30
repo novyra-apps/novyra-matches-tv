@@ -1,7 +1,25 @@
 plugins { id 'com.android.application' }
+
+// Release signing credentials are never stored in this repository.
+// Provide them through keystore.properties (gitignored) or the environment:
+//   storePassword / NOVYRA_STORE_PASSWORD
+//   keyAlias      / NOVYRA_KEY_ALIAS
+//   keyPassword   / NOVYRA_KEY_PASSWORD
+//   storeFile     / NOVYRA_STORE_FILE   (file name only, default: novyra.jks)
+// There is no built-in default: a release build without credentials stops with
+// an explicit error instead of signing with a placeholder password.
 def keystorePropsFile = rootProject.file('keystore.properties')
 def keystoreProps = new Properties()
-if (keystorePropsFile.exists()) { keystoreProps.load(new FileInputStream(keystorePropsFile)) }
+if (keystorePropsFile.exists()) { keystorePropsFile.withInputStream { keystoreProps.load(it) } }
+def signingValue = { String propKey, String envKey ->
+    def value = keystoreProps[propKey] ?: System.getenv(envKey)
+    value == null ? null : value.toString()
+}
+def releaseStorePassword = signingValue('storePassword', 'NOVYRA_STORE_PASSWORD')
+def releaseKeyAlias = signingValue('keyAlias', 'NOVYRA_KEY_ALIAS')
+def releaseKeyPassword = signingValue('keyPassword', 'NOVYRA_KEY_PASSWORD')
+def releaseStoreFile = signingValue('storeFile', 'NOVYRA_STORE_FILE') ?: 'novyra.jks'
+
 android {
     namespace 'com.novyra.tv'
     compileSdk 34
@@ -14,10 +32,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile rootProject.file('novyra.jks')
-            storePassword keystoreProps['storePassword']
-            keyAlias keystoreProps['keyAlias']
-            keyPassword keystoreProps['keyPassword']
+            storeFile rootProject.file(releaseStoreFile)
+            if (releaseStorePassword) { storePassword releaseStorePassword }
+            if (releaseKeyAlias) { keyAlias releaseKeyAlias }
+            if (releaseKeyPassword) { keyPassword releaseKeyPassword }
         }
     }
     buildTypes {
@@ -27,6 +45,18 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     testOptions { unitTests.all { maxHeapSize '900m' }; unitTests.includeAndroidResources = true }
 }
+
+// Fail loudly instead of signing with a placeholder when credentials are missing.
+gradle.taskGraph.whenReady { graph ->
+    def releaseSigning = graph.allTasks.any { t ->
+        def n = t.name.toLowerCase()
+        (n.startsWith('assemble') || n.startsWith('bundle') || n.startsWith('package')) && n.contains('release')
+    }
+    if (releaseSigning && !(releaseStorePassword && releaseKeyAlias && releaseKeyPassword)) {
+        throw new GradleException('Release signing credentials are not configured. Create keystore.properties (storePassword, keyAlias, keyPassword, storeFile) or set NOVYRA_STORE_PASSWORD, NOVYRA_KEY_ALIAS and NOVYRA_KEY_PASSWORD. Never commit them.')
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
